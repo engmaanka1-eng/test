@@ -1,92 +1,683 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beautiful Cards</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANGUARD FC — Official Club &amp; Football Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-    <section class="courses">
-        <h1>Explore Our Courses</h1>
-        <p class="subtitle">
-            Learn new skills and build your future.
-        </p>
-
-        <div class="card-container">
-
-            <!-- Card 1 -->
-            <div class="card">
-                <div class="card-image">
-                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
-                         alt="Web Development">
-                    <span class="tag">Popular</span>
-                </div>
-
-                <div class="card-content">
-                    <span class="category">Development</span>
-                    <h2>Web Development</h2>
-                    <p>
-                        Learn HTML, CSS and JavaScript
-                        to create beautiful websites.
-                    </p>
-
-                    <div class="card-footer">
-                        <span class="price">$49</span>
-                        <a href="#" class="btn">Learn More →</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="card">
-                <div class="card-image">
-                    <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb"
-                         alt="Graphic Design">
-                    <span class="tag">Creative</span>
-                </div>
-
-                <div class="card-content">
-                    <span class="category">Design</span>
-                    <h2>Graphic Design</h2>
-                    <p>
-                        Discover creative design skills
-                        and create stunning visuals.
-                    </p>
-
-                    <div class="card-footer">
-                        <span class="price">$100</span>
-                        <a href="#" class="btn">Learn More →</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="card">
-                <div class="card-image">
-                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3"
-                         alt="Digital Marketing">
-                    <span class="tag">New</span>
-                </div>
-
-                <div class="card-content">
-                    <span class="category">Marketing</span>
-                    <h2>Digital Marketing</h2>
-                    <p>
-                        Learn how to grow businesses
-                        using digital platforms.
-                    </p>
-
-                    <div class="card-footer">
-                        <span class="price">$29</span>
-                        <a href="#" class="btn">Learn More →</a>
-                    </div>
-                </div>
-            </div>
-
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Vanguard FC Home">
+        <svg class="crest-svg" viewBox="0 0 64 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 3L6 13V35C6 53.5 17.5 65.5 32 71C46.5 65.5 58 53.5 58 35V13L32 3Z" fill="#0B131E" stroke="#39FF14" stroke-width="3"/>
+          <path d="M32 10L13 17.5V34.5C13 48.5 21.5 58 32 62.5C42.5 58 51 48.5 51 34.5V17.5L32 10Z" fill="#132235"/>
+          <path d="M21 23L32 48L43 23H36.5L32 34.5L27.5 23H21Z" fill="#39FF14"/>
+          <circle cx="32" cy="17" r="2.5" fill="#F59E0B"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">VANGUARD FC</span>
+          <span class="brand-tag">EST. 1924 • PREMIER DIVISION</span>
         </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#matches">Matches</a>
+        <a href="#squad">Squad</a>
+        <a href="#academy">Academy Courses</a>
+        <a href="#standings">Standings</a>
+        <a href="#news">News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" data-open-modal="ticket" data-item="Season Ticket 2026/27">Tickets</button>
+        <button class="btn btn-primary btn-sm" data-open-modal="academy" data-item="Academy Trial & Course">Join Academy</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#matches" class="mobile-link">Matches</a>
+      <a href="#squad" class="mobile-link">Squad</a>
+      <a href="#academy" class="mobile-link">Academy Courses</a>
+      <a href="#standings" class="mobile-link">Standings</a>
+      <a href="#news" class="mobile-link">News</a>
+      <div class="mobile-drawer-cta">
+        <button class="btn btn-outline" data-open-modal="ticket" data-item="Matchday Ticket">Buy Tickets</button>
+        <button class="btn btn-primary" data-open-modal="academy" data-item="Academy Enrollment">Join Academy</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <main id="top">
+    <section class="hero">
+      <div class="pitch-grid" aria-hidden="true">
+        <div class="pitch-center-circle"></div>
+        <div class="pitch-half-line"></div>
+        <div class="pitch-box-left"></div>
+        <div class="pitch-box-right"></div>
+      </div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            2026/27 CAMPAIGN • STADIUM ARENA
+          </div>
+          <h1>BUILT ON GRIT.<br /><span class="text-accent">DRIVEN BY GLORY.</span></h1>
+          <p class="hero-lead">
+            Experience electric matchdays at the 48,000-seat Vanguard Arena or train under UEFA Pro licensed coaches in our elite youth and tactical football courses.
+          </p>
+          <div class="hero-cta-group">
+            <button class="btn btn-primary btn-lg" data-open-modal="ticket" data-item="Vanguard FC vs Albion Rovers — VIP & General">
+              Get Match Tickets
+            </button>
+            <a href="#academy" class="btn btn-glass btn-lg">Explore Academy Courses</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>14</strong>
+              <span>League Titles</span>
+            </div>
+            <div class="metric">
+              <strong>92%</strong>
+              <span>Academy Pro Rate</span>
+            </div>
+            <div class="metric">
+              <strong>48K</strong>
+              <span>Arena Capacity</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Match Countdown Card -->
+        <aside class="match-widget" aria-label="Next Fixture Countdown">
+          <div class="widget-top">
+            <span class="badge-live">NEXT MATCHDAY</span>
+            <span class="comp-label">PREMIER CUP • QF</span>
+          </div>
+
+          <div class="versus-row">
+            <div class="club-box">
+              <div class="club-badge home-badge">VFC</div>
+              <strong>VANGUARD</strong>
+              <small>HOME</small>
+            </div>
+            <div class="vs-divider">VS</div>
+            <div class="club-box">
+              <div class="club-badge away-badge">ALB</div>
+              <strong>ALBION</strong>
+              <small>AWAY</small>
+            </div>
+          </div>
+
+          <div class="countdown-grid" id="countdownTimer">
+            <div class="time-box">
+              <span id="cdDays">04</span>
+              <small>DAYS</small>
+            </div>
+            <div class="time-box">
+              <span id="cdHours">18</span>
+              <small>HRS</small>
+            </div>
+            <div class="time-box">
+              <span id="cdMins">42</span>
+              <small>MIN</small>
+            </div>
+            <div class="time-box">
+              <span id="cdSecs">19</span>
+              <small>SEC</small>
+            </div>
+          </div>
+
+          <div class="widget-footer">
+            <div class="venue-info">
+              <span>Vanguard Arena, Pitch 1</span>
+              <span>Kickoff: 20:00 EAT</span>
+            </div>
+            <button class="btn btn-primary btn-block" data-open-modal="ticket" data-item="Vanguard FC vs Albion (Cup QF)">
+              Reserve Seat — From $28
+            </button>
+          </div>
+        </aside>
+      </div>
     </section>
 
+    <!-- ================= MATCH CENTER ================= -->
+    <section id="matches" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">FIXTURES &amp; RESULTS</span>
+            <h2>MATCH CENTER</h2>
+          </div>
+          <div class="tab-controls" role="tablist" aria-label="Match Categories">
+            <button class="tab-btn active" data-match-tab="upcoming" role="tab" aria-selected="true">Upcoming</button>
+            <button class="tab-btn" data-match-tab="results" role="tab" aria-selected="false">Results</button>
+            <button class="tab-btn" data-match-tab="cup" role="tab" aria-selected="false">Cup Ties</button>
+          </div>
+        </div>
+
+        <div class="matches-list" id="matchesContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================= FIRST TEAM SQUAD ================= -->
+    <section id="squad" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">2026/27 ROSTER</span>
+            <h2>FIRST TEAM SQUAD</h2>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter players by position">
+            <button class="pill-btn active" data-pos="ALL">All</button>
+            <button class="pill-btn" data-pos="FWD">Forwards</button>
+            <button class="pill-btn" data-pos="MID">Midfielders</button>
+            <button class="pill-btn" data-pos="DEF">Defenders</button>
+            <button class="pill-btn" data-pos="GK">Goalkeepers</button>
+          </div>
+        </div>
+
+        <div class="squad-grid" id="squadGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= ACADEMY & TRAINING COURSES ================= -->
+    <section id="academy" class="section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">VANGUARD PERFORMANCE LAB</span>
+          <h2>FOOTBALL ACADEMY &amp; COURSES</h2>
+          <p class="section-sub">
+            Structured player development modules designed by our first-team technical staff. Suitable for youth prospects, semi-pro athletes, and tactical analysts.
+          </p>
+        </div>
+
+        <div class="courses-grid">
+          <!-- Course 1 -->
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-badge">AGES 12–16 • 8 WEEKS</span>
+              <span class="course-price">$180</span>
+            </div>
+            <h3>Youth Technical Foundations</h3>
+            <p>Master first-touch control under pressure, weak-foot ball striking, scanning habits, and 1v1 spatial agility.</p>
+            <ul class="course-list">
+              <li>3x Weekly Pitch Sessions (90 mins)</li>
+              <li>GPS Sprint &amp; Heatmap Tracking</li>
+              <li>Official Vanguard Training Kit Included</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-open-modal="academy" data-item="Youth Technical Foundations ($180)">
+              Enroll in Course
+            </button>
+          </article>
+
+          <!-- Course 2 (Featured) -->
+          <article class="course-card featured">
+            <div class="featured-ribbon">MOST POPULAR</div>
+            <div class="course-top">
+              <span class="course-badge accent">AGES 16+ • 12 WEEKS</span>
+              <span class="course-price">$340</span>
+            </div>
+            <h3>Tactical Mastery &amp; Match IQ</h3>
+            <p>Modern positional play, high-pressing triggers, transition shapes, and video breakdown with UEFA Pro analysts.</p>
+            <ul class="course-list">
+              <li>4x Pitch + Tactical Video Lab Sessions</li>
+              <li>Individual Match Tape Breakdown</li>
+              <li>Direct Showcase to Club Scouts</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-modal="academy" data-item="Tactical Mastery & Match IQ ($340)">
+              Enroll in Course
+            </button>
+          </article>
+
+          <!-- Course 3 -->
+          <article class="course-card">
+            <div class="course-top">
+              <span class="course-badge">ELITE • 6 WEEKS</span>
+              <span class="course-price">$490</span>
+            </div>
+            <h3>Pro Trial &amp; Conditioning Camp</h3>
+            <p>High-intensity pre-season athletic conditioning, injury prevention biomechanics, and 11v11 scouted trial matches.</p>
+            <ul class="course-list">
+              <li>Sports Nutrition &amp; VO2 Max Testing</li>
+              <li>2 Full 90-Min Scouted Showcase Games</li>
+              <li>1-on-1 Career &amp; Agent Consultation</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-open-modal="academy" data-item="Pro Trial & Conditioning Camp ($490)">
+              Apply for Trial Camp
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STANDINGS & NEWS ================= -->
+    <section id="standings" class="section section-alt">
+      <div class="container split-layout">
+        <!-- League Table -->
+        <div>
+          <div class="section-header compact">
+            <div>
+              <span class="section-kicker">PREMIER DIVISION</span>
+              <h2>LEAGUE STANDINGS</h2>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="standings-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Club</th>
+                  <th>MP</th>
+                  <th>W</th>
+                  <th>D</th>
+                  <th>L</th>
+                  <th>GD</th>
+                  <th>PTS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row">
+                  <td>1</td>
+                  <td><strong>Vanguard FC</strong></td>
+                  <td>16</td>
+                  <td>12</td>
+                  <td>3</td>
+                  <td>1</td>
+                  <td>+24</td>
+                  <td><strong>39</strong></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Athletic Metro</td>
+                  <td>16</td>
+                  <td>11</td>
+                  <td>3</td>
+                  <td>2</td>
+                  <td>+19</td>
+                  <td><strong>36</strong></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Albion Rovers</td>
+                  <td>16</td>
+                  <td>10</td>
+                  <td>2</td>
+                  <td>4</td>
+                  <td>+14</td>
+                  <td><strong>32</strong></td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td>United Harbors</td>
+                  <td>16</td>
+                  <td>8</td>
+                  <td>5</td>
+                  <td>3</td>
+                  <td>+9</td>
+                  <td><strong>29</strong></td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td>Red Star City</td>
+                  <td>16</td>
+                  <td>7</td>
+                  <td>4</td>
+                  <td>5</td>
+                  <td>+3</td>
+                  <td><strong>25</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Club News -->
+        <div id="news">
+          <div class="section-header compact">
+            <div>
+              <span class="section-kicker">CLUB DISPATCH</span>
+              <h2>LATEST NEWS</h2>
+            </div>
+          </div>
+
+          <div class="news-stack">
+            <article class="news-item">
+              <span class="news-tag">FIRST TEAM</span>
+              <h3>Captain Kaelen Vance Extends Contract Through 2029</h3>
+              <p>Our midfield engine commits his prime years to Vanguard Arena ahead of next week's cup quarter-final.</p>
+              <span class="news-date">2 hours ago</span>
+            </article>
+
+            <article class="news-item">
+              <span class="news-tag">ACADEMY</span>
+              <h3>Winter Intake Open for Tactical Mastery &amp; Youth Courses</h3>
+              <p>Limited to 24 players per cohort to guarantee individualized GPS tracking and coaching feedback.</p>
+              <span class="news-date">Yesterday</span>
+            </article>
+
+            <article class="news-item">
+              <span class="news-tag">STADIUM</span>
+              <h3>New Hybrid Grass Turf Installed at Training Complex</h3>
+              <p>All academy courses now train on identical FIFA Quality Pro surface specifications as the main stadium.</p>
+              <span class="news-date">3 days ago</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-name">VANGUARD FC</span>
+        </div>
+        <p class="footer-desc">
+          Premier Division Football Club &amp; Accredited Performance Academy. Forging complete footballers on and off the pitch.
+        </p>
+      </div>
+
+      <div>
+        <h4>Club</h4>
+        <ul>
+          <li><a href="#matches">Fixtures &amp; Results</a></li>
+          <li><a href="#squad">First Team Roster</a></li>
+          <li><a href="#standings">League Table</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Academy</h4>
+        <ul>
+          <li><a href="#academy">Youth Foundations</a></li>
+          <li><a href="#academy">Tactical Mastery</a></li>
+          <li><a href="#academy">Pro Trial Camp</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Stadium</h4>
+        <p class="footer-desc">100 Champions Way, North Gate<br />Open Daily: 08:00 – 21:00</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Vanguard Football Club. All rights reserved.</span>
+      <span>Built for Championship Football</span>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL (TICKETS / ACADEMY / PLAYER BIO) ================= -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+
+      <!-- Booking Form View -->
+      <div id="bookingView">
+        <span class="section-kicker" id="modalKicker">REGISTRATION</span>
+        <h3 id="modalTitle">Book Your Spot</h3>
+        <p class="modal-subtitle" id="modalSubtitle">Selected: Vanguard FC</p>
+
+        <form id="bookingForm" class="modal-form">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required placeholder="e.g., Marcus Sterling" />
+          </div>
+          <div class="form-group">
+            <label for="emailInput">Email Address</label>
+            <input type="email" id="emailInput" required placeholder="marcus@example.com" />
+          </div>
+          <div class="form-group" id="extraFieldGroup">
+            <label for="tierSelect" id="extraLabel">Preferred Option</label>
+            <select id="tierSelect">
+              <option value="Standard Tier">North Stand / Standard Cohort</option>
+              <option value="Midfield Premium">West Upper / Morning Session</option>
+              <option value="VIP / Elite">Club Lounge / Weekend Intensive</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Confirm Reservation</button>
+        </form>
+      </div>
+
+      <!-- Player Detail View -->
+      <div id="playerView" class="hidden">
+        <span class="section-kicker" id="playerPosBadge">FORWARD</span>
+        <h3 id="playerModalName">Player Name</h3>
+        <p class="modal-subtitle" id="playerBio">Player profile details.</p>
+        <div class="player-modal-stats" id="playerModalStats"></div>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="successView" class="hidden text-center">
+        <div class="success-icon">&#10003;</div>
+        <h3>Booking Confirmed!</h3>
+        <p class="modal-subtitle" id="successMsg">Your pass has been generated.</p>
+        <div class="ref-box" id="refCode">VFC-2026-8841</div>
+        <button class="btn btn-primary btn-block" id="successDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERACTIVE SCRIPT ================= -->
+  <script>
+    // Data: Matches
+    const matchesData = {
+      upcoming: [
+        { date: "DEC 10 • 20:00", comp: "Premier Cup QF", home: "Vanguard FC", away: "Albion Rovers", venue: "Vanguard Arena", status: "Tickets Open" },
+        { date: "DEC 14 • 17:30", comp: "Premier Division", home: "Athletic Metro", away: "Vanguard FC", venue: "Metro Dome", status: "Away Allocation" },
+        { date: "DEC 21 • 19:45", comp: "Premier Division", home: "Vanguard FC", away: "United Harbors", venue: "Vanguard Arena", status: "Tickets Open" }
+      ],
+      results: [
+        { date: "DEC 01 • FT", comp: "Premier Division", home: "Vanguard FC", away: "Red Star City", score: "3 - 1", venue: "Vanguard Arena" },
+        { date: "NOV 24 • FT", comp: "Premier Division", home: "Vale Wanderers", away: "Vanguard FC", score: "0 - 2", venue: "Vale Park" },
+        { date: "NOV 17 • FT", comp: "Premier Division", home: "Vanguard FC", away: "Northbridge FC", score: "4 - 1", venue: "Vanguard Arena" }
+      ],
+      cup: [
+        { date: "DEC 10 • 20:00", comp: "Premier Cup QF", home: "Vanguard FC", away: "Albion Rovers", venue: "Vanguard Arena", status: "Tickets Open" },
+        { date: "NOV 09 • FT", comp: "Premier Cup R16", home: "Vanguard FC", away: "Crestwood Utd", score: "2 - 0", venue: "Vanguard Arena" }
+      ]
+    };
+
+    // Data: Squad
+    const squadData = [
+      { num: "09", name: "Dante Alverez", pos: "FWD", role: "Center Forward", goals: 14, assists: 5, apps: 16, bio: "Explosive penalty-box finisher leading the Premier Division Golden Boot race." },
+      { num: "07", name: "Tariq Mensah", pos: "FWD", role: "Right Winger", goals: 8, assists: 11, apps: 16, bio: "Direct 1v1 dribbler averaging 4.2 progressive carries per 90 minutes." },
+      { num: "08", name: "Kaelen Vance", pos: "MID", role: "Club Captain • CM", goals: 5, assists: 9, apps: 16, bio: "Box-to-box tempo controller with 93% pass completion under high press." },
+      { num: "10", name: "Luka Novak", pos: "MID", role: "Attacking Midfielder", goals: 7, assists: 8, apps: 15, bio: "Creative playmaker renowned for line-breaking passes and dead-ball precision." },
+      { num: "04", name: "Mateo Silva", pos: "DEF", role: "Center Back", goals: 2, assists: 1, apps: 16, bio: "Commanding aerial defender winning 78% of defensive duels this season." },
+      { num: "03", name: "Liam O'Connor", pos: "DEF", role: "Left Wing-Back", goals: 1, assists: 6, apps: 14, bio: "Relentless overlapping full-back providing width and recovery pace." },
+      { num: "01", name: "Henrik Lindqvist", pos: "GK", role: "Goalkeeper", goals: 0, assists: 1, apps: 16, bio: "Sweeper-keeper with 9 clean sheets and an 81% save percentage." },
+      { num: "11", name: "Sami Al-Jamil", pos: "FWD", role: "Left Inside Forward", goals: 6, assists: 4, apps: 13, bio: "Vanguard Academy graduate famed for curling strikes from the half-space." }
+    ];
+
+    // Render Matches
+    const matchesContainer = document.getElementById("matchesContainer");
+    function renderMatches(category) {
+      const list = matchesData[category] || [];
+      matchesContainer.innerHTML = list.map(m => `
+        <div class="match-row">
+          <div class="match-meta">
+            <span class="match-date">${m.date}</span>
+            <span class="match-comp">${m.comp} • ${m.venue}</span>
+          </div>
+          <div class="match-teams">
+            <span class="team-name home">${m.home}</span>
+            ${m.score
+              ? `<span class="score-pill">${m.score}</span>`
+              : `<span class="vs-pill">VS</span>`
+            }
+            <span class="team-name away">${m.away}</span>
+          </div>
+          <div class="match-action">
+            ${m.score
+              ? `<span class="ft-label">FULL TIME</span>`
+              : `<button class="btn btn-outline btn-sm" data-open-modal="ticket" data-item="${m.home} vs ${m.away} (${m.date})">${m.status}</button>`
+            }
+          </div>
+        </div>
+      `).join("");
+    }
+    renderMatches("upcoming");
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        renderMatches(btn.dataset.matchTab);
+      });
+    });
+
+    // Render Squad
+    const squadGrid = document.getElementById("squadGrid");
+    function renderSquad(filter) {
+      const filtered = filter === "ALL" ? squadData : squadData.filter(p => p.pos === filter);
+      squadGrid.innerHTML = filtered.map(p => `
+        <article class="player-card" data-player-num="${p.num}" tabindex="0" role="button" aria-label="View profile for ${p.name}">
+          <div class="player-top">
+            <span class="player-num">#${p.num}</span>
+            <span class="player-pos">${p.pos}</span>
+          </div>
+          <div class="player-avatar" aria-hidden="true">${p.name.split(" ").map(n => n[0]).join("")}</div>
+          <h3>${p.name}</h3>
+          <p class="player-role">${p.role}</p>
+          <div class="player-stats">
+            <div><strong>${p.apps}</strong><span>APPS</span></div>
+            <div><strong>${p.goals}</strong><span>${p.pos === "GK" ? "CS" : "GOALS"}</span></div>
+            <div><strong>${p.assists}</strong><span>ASSISTS</span></div>
+          </div>
+        </article>
+      `).join("");
+    }
+    renderSquad("ALL");
+
+    document.querySelectorAll(".pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSquad(btn.dataset.pos);
+      });
+    });
+
+    // Mobile Menu
+    const mobileToggle = document.getElementById("mobileToggle");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    mobileToggle.addEventListener("click", () => {
+      const open = mobileDrawer.classList.toggle("open");
+      mobileToggle.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => mobileDrawer.classList.remove("open"));
+    });
+
+    // Live Countdown Ticker
+    let totalSeconds = (4 * 86400) + (18 * 3600) + (42 * 60) + 19;
+    setInterval(() => {
+      if (totalSeconds <= 0) return;
+      totalSeconds--;
+      const d = Math.floor(totalSeconds / 86400);
+      const h = Math.floor((totalSeconds % 86400) / 3600);
+      const m = Math.floor((totalSeconds % 3600) / 60);
+      const s = totalSeconds % 60;
+      document.getElementById("cdDays").textContent = String(d).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(h).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+    }, 1000);
+
+    // Modal Logic (Delegated)
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const bookingView = document.getElementById("bookingView");
+    const playerView = document.getElementById("playerView");
+    const successView = document.getElementById("successView");
+
+    function openModal() {
+      modalBackdrop.classList.add("open");
+      modalBackdrop.setAttribute("aria-hidden", "false");
+    }
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+      modalBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-open-modal]");
+      if (trigger) {
+        const type = trigger.dataset.openModal;
+        const item = trigger.dataset.item || "Vanguard FC";
+        bookingView.classList.remove("hidden");
+        playerView.classList.add("hidden");
+        successView.classList.add("hidden");
+
+        document.getElementById("modalKicker").textContent = type === "ticket" ? "MATCHDAY BOX OFFICE" : "ACADEMY ENROLLMENT";
+        document.getElementById("modalTitle").textContent = type === "ticket" ? "Reserve Match Tickets" : "Course Registration";
+        document.getElementById("modalSubtitle").textContent = item;
+        document.getElementById("extraLabel").textContent = type === "ticket" ? "Stadium Stand" : "Training Schedule";
+        openModal();
+      }
+
+      const playerCard = e.target.closest(".player-card");
+      if (playerCard) {
+        const p = squadData.find(x => x.num === playerCard.dataset.playerNum);
+        if (!p) return;
+        bookingView.classList.add("hidden");
+        successView.classList.add("hidden");
+        playerView.classList.remove("hidden");
+
+        document.getElementById("playerPosBadge").textContent = `#${p.num} • ${p.role}`;
+        document.getElementById("playerModalName").textContent = p.name;
+        document.getElementById("playerBio").textContent = p.bio;
+        document.getElementById("playerModalStats").innerHTML = `
+          <div class="stat-pill"><strong>${p.apps}</strong><span>Appearances</span></div>
+          <div class="stat-pill"><strong>${p.goals}</strong><span>${p.pos === "GK" ? "Clean Sheets" : "Goals"}</span></div>
+          <div class="stat-pill"><strong>${p.assists}</strong><span>Assists</span></div>
+        `;
+        openModal();
+      }
+    });
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("successDoneBtn").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const code = "VFC-" + Math.floor(100000 + Math.random() * 900000);
+      bookingView.classList.add("hidden");
+      successView.classList.remove("hidden");
+      document.getElementById("successMsg").textContent = `Thank you, ${name}. Your confirmation pass has been sent to your email.`;
+      document.getElementById("refCode").textContent = code;
+      e.target.reset();
+    });
+  </script>
 </body>
 </html>
